@@ -15,7 +15,7 @@ export function ForgotPasswordPage() {
   const location = useLocation();
   const passedEmail = (location.state as { email?: string } | null)?.email?.trim() || '';
   const initialEmail = user?.email || passedEmail;
-  const isLockedToSession = Boolean(user?.email);
+  const isLocked = Boolean(initialEmail);
 
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
@@ -32,7 +32,8 @@ export function ForgotPasswordPage() {
   const onSubmit = async (values: ForgotPasswordFormValues) => {
     setServerError(null);
     try {
-      const message = await forgotPasswordApi(values.email);
+      // Disabled inputs are omitted from DOM submission, so fall back to locked initialEmail.
+      const message = await forgotPasswordApi(isLocked ? initialEmail : values.email);
       setSubmittedMessage(message);
     } catch (err) {
       setServerError(getApiErrorMessage(err));
@@ -44,9 +45,9 @@ export function ForgotPasswordPage() {
       headingStart="Reset"
       headingAccent="password"
       subtitle={
-        isLockedToSession
-          ? 'We will generate a password reset link for your signed-in account.'
-          : 'Confirm your email address and we will send you a reset link.'
+        isLocked
+          ? 'We will generate a password reset link for this account.'
+          : 'Enter your email address and we will send you a reset link.'
       }
       footer={
         <Link to="/login" className="font-semibold text-[var(--brand)] hover:underline">
@@ -79,7 +80,7 @@ export function ForgotPasswordPage() {
             type="email"
             placeholder="ex: example@domain.com"
             autoComplete="email"
-            readOnly={isLockedToSession}
+            disabled={isLocked}
             leftIcon={<Mail className="h-4 w-4" />}
             error={errors.email?.message}
             {...register('email')}
