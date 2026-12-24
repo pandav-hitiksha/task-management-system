@@ -50,7 +50,8 @@ export function createApp() {
   app.use(
     '/api',
     rateLimit({
-      windowMs: 15 * 60 * 1000,
+      // 300 req/min tolerates multi-tab live sync and shared Vercel proxy IPs.
+      windowMs: 60 * 1000,
       max: 300,
       standardHeaders: true,
       legacyHeaders: false,
