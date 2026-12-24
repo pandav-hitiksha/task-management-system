@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Bind Tailwind dark:* utilities to the .dark class toggled by ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f3f6f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaf0f0;
+  --border-default: #dce4e4;
+  --border-hover: #c0cccc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --brand: #0f766e;
+  --brand-hover: #115e59;
+  --brand-accent: #14b8a6;
+  --brand-soft: #f0fdfa;
+  --brand-text: #0f766e;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-popover: 0 12px 32px -6px rgb(15 23 42 / 0.14), 0 4px 10px -2px rgb(15 23 42 / 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #090f0f;
+  --bg-surface: #111a1a;
+  --bg-subtle: #182525;
+  --border-default: #243636;
+  --border-hover: #355050;
+  --text-primary: #f1f5f5;
+  --text-secondary: #bfd0d0;
+  --text-muted: #849d9d;
+  --brand: #14b8a6;
+  --brand-hover: #2dd4bf;
+  --brand-accent: #5eead4;
+  --brand-soft: rgb(20 184 166 / 0.15);
+  --brand-text: #5eead4;
+  --danger: #fb7185;
+  --danger-soft: rgb(244 63 94 / 0.15);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+  --shadow-popover: 0 16px 36px -6px rgb(0 0 0 / 0.65), 0 4px 12px -2px rgb(0 0 0 / 0.45);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth color transition when switching between light and dark themes. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 550ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 550ms ease,
+    stroke 550ms ease,
+    box-shadow 650ms ease !important;
+}
+
+/* View Transition API circular reveal from the theme toggle button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+  will-change: clip-path;
+}

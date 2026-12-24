@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cadenceGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle app icon -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cadenceGrad)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- Three rhythmic Kanban board bars forming a clean stylized cadence mark -->
+  <rect x="14" y="16" width="10" height="32" rx="5" fill="#FFFFFF" />
+  <rect x="27" y="16" width="10" height="22" rx="5" fill="#CCFBF1" />
+  <rect x="40" y="26" width="10" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.92" />
+  <!-- Warm amber rhythm/status dot -->
+  <circle cx="45" cy="19" r="4.5" fill="#FBBF24" />
+</svg>
