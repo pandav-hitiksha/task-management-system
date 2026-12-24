@@ -162,7 +162,7 @@ export function ProfilePage() {
               />
 
               <div className="sm:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 w-full sm:w-auto">
                   <label className="block text-xs font-medium text-[var(--text-secondary)]">
                     Role / Designation
                   </label>
@@ -171,7 +171,7 @@ export function ProfilePage() {
                     value={roleValue}
                     options={roleOptions}
                     side="top"
-                    menuWidthClass="w-[230px]"
+                    menuWidthClass="w-[min(230px,calc(100vw-4rem))]"
                     onSelect={(nextRole) =>
                       profileForm.setValue('teamRole', nextRole, {
                         shouldValidate: true,
@@ -179,7 +179,7 @@ export function ProfilePage() {
                       })
                     }
                     trigger={
-                      <span className="flex h-9 w-[230px] items-center justify-between gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors">
+                      <span className="flex h-9 w-full sm:w-[230px] items-center justify-between gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors">
                         <span className="inline-flex items-center gap-2 truncate">
                           <Briefcase className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                           <span className="truncate">{TEAM_ROLE_LABEL[roleValue]}</span>
@@ -195,7 +195,7 @@ export function ProfilePage() {
                   size="sm"
                   loading={updateProfile.isPending}
                   disabled={!profileForm.formState.isDirty}
-                  className="h-9"
+                  className="h-9 w-full sm:w-auto"
                 >
                   Save changes
                 </Button>

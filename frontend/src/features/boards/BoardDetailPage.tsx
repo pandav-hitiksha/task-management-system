@@ -300,8 +300,8 @@ export function BoardDetailPage() {
       <div className="space-y-4">
         {/* Clean boxed board header with corner icon actions & unified view tabs */}
         <Card className="p-4 sm:p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-default)] bg-[var(--bg-canvas)]">
                 <span
                   className="h-4 w-4 rounded-full shadow-sm"
@@ -333,7 +333,7 @@ export function BoardDetailPage() {
             </div>
 
             {/* Top-right corner icon-only actions with tooltips */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 sm:justify-end">
               <BoardPresenceStack boardId={board.id} />
 
               <Tooltip label={canShare ? 'Share board' : 'View members'}>

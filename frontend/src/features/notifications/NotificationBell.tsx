@@ -103,7 +103,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[340px] max-w-[90vw] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-popover)]">
+        <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 z-50 sm:w-[340px] overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-popover)]">
           <div className="flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-canvas)]/55 px-4 py-2.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[var(--text-primary)]">

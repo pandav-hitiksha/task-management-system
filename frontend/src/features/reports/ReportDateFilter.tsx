@@ -45,8 +45,8 @@ export function ReportDateFilter({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="w-[176px]">
+      <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
+        <div className="w-[155px] sm:w-[176px] flex-1 sm:flex-none">
           <DatePicker
             value={from}
             placeholder="From date"
@@ -54,7 +54,7 @@ export function ReportDateFilter({
           />
         </div>
         <span className="text-xs text-[var(--text-muted)]">to</span>
-        <div className="w-[176px]">
+        <div className="w-[155px] sm:w-[176px] flex-1 sm:flex-none">
           <DatePicker
             value={to}
             placeholder="To date"
