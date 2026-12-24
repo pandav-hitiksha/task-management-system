@@ -100,25 +100,21 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    instance.on('task:created', (payload: { boardId: string; actorId?: string }) => {
-      if (payload.actorId === user.id) return;
+    instance.on('task:created', (payload: { boardId: string }) => {
       refreshTasksAndDashboard(payload.boardId);
     });
 
-    instance.on('task:updated', (payload: { boardId: string; actorId?: string }) => {
-      if (payload.actorId === user.id) return;
+    instance.on('task:updated', (payload: { boardId: string }) => {
       refreshTasksAndDashboard(payload.boardId);
     });
 
-    instance.on('task:deleted', (payload: { boardId: string; actorId?: string }) => {
-      if (payload.actorId === user.id) return;
+    instance.on('task:deleted', (payload: { boardId: string }) => {
       refreshTasksAndDashboard(payload.boardId);
     });
 
     instance.on(
       'task:moved',
-      (payload: { sourceBoardId: string; targetBoardId: string; actorId?: string }) => {
-        if (payload.actorId === user.id) return;
+      (payload: { sourceBoardId: string; targetBoardId: string }) => {
         refreshTasksAndDashboard(payload.sourceBoardId);
         if (payload.targetBoardId !== payload.sourceBoardId) {
           refreshTasksAndDashboard(payload.targetBoardId);
@@ -126,8 +122,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       },
     );
 
-    instance.on('tasks:bulk_updated', (payload: { boardId: string; actorId?: string }) => {
-      if (payload.actorId === user.id) return;
+    instance.on('tasks:bulk_updated', (payload: { boardId: string }) => {
       refreshTasksAndDashboard(payload.boardId);
     });
 
