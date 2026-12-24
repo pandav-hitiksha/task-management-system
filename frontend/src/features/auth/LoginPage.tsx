@@ -21,11 +21,14 @@ export function LoginPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   });
+
+  const currentEmail = watch('email');
 
   const onSubmit = async (values: LoginFormValues) => {
     setServerError(null);
@@ -85,6 +88,7 @@ export function LoginPage() {
         <div className="flex items-center justify-end">
           <Link
             to="/forgot-password"
+            state={{ email: currentEmail }}
             className="text-xs font-medium text-[var(--brand)] hover:underline"
           >
             Forgot password?
